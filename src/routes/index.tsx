@@ -21,15 +21,6 @@ Amplify.configure({
           responseType: 'code',
         },
       },
-      signUpVerificationMethod: 'code',
-      userAttributes: {
-        email: { required: true },
-      },
-      passwordFormat: {
-        minLength: 8,
-        requireUppercase: true,
-        requireLowercase: true,
-      },
     },
   },
 });
@@ -44,6 +35,8 @@ function App() {
       try {
         const user = await getCurrentUser();
         const session = await fetchAuthSession();
+        const jwt = session.tokens?.idToken;
+        console.log(jwt?.toString());
         setUser(JSON.stringify(user, null, 2));
         setSession(JSON.stringify(session, null, 2));
         setIsSignedIn(true);
